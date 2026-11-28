@@ -98,33 +98,38 @@ class Flac < Handle
   end
 
   def title
-    flac_info.tags["TITLE"]
+    tag("TITLE")
   end
 
   private
 
   def artist
-    flac_info.tags["ARTIST"]
+    tag("ARTIST")
   end
 
   def album
-    flac_info.tags["ALBUM"]
+    tag("ALBUM")
   end
 
   def track_number
-    flac_info.tags["TRACKNUMBER"]
+    tag("TRACKNUMBER")
   end
 
   def genre
-    flac_info.tags["GENRE"]
+    tag("GENRE")
   end
 
   def date
-    flac_info.tags["DATE"]
+    tag("DATE")
   end
 
   def comment
-    flac_info.tags["COMMENT"]
+    tag("COMMENT")
+  end
+
+  def tag(name)
+    value = flac_info.tags[name]
+    value&.dup&.force_encoding(Encoding::UTF_8)&.scrub
   end
 
   def flac_info

@@ -39,7 +39,10 @@ class Folder < Handle
   def info_file
     Dir.chdir(@path)
     txt_files = Dir.glob("*.txt").sort_by(&:length)
-    txt_files.any? ? File.read(txt_files.first) : ""
+    return "" if txt_files.empty?
+
+    text = File.read(txt_files.first, encoding: Encoding::UTF_8)
+    text.valid_encoding? ? text : text.force_encoding(Encoding::Windows_1252).encode(Encoding::UTF_8, invalid: :replace, undef: :replace)
   end
 
 end
