@@ -11,7 +11,7 @@ class Handle
   end
 
   def path_suffix
-    @path.sub(/^#{Configuration.archive_path}/, "")
+    @path.delete_prefix(Configuration.archive_path).delete_prefix("/")
   end
 
   def encoded_path_suffix
