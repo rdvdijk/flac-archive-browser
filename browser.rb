@@ -44,6 +44,11 @@ class Browser < Sinatra::Base
     haml :listen
   end
 
+  get '/stream-flac/*' do
+    @flac = get_flac(params)
+    send_file @flac.path, type: "audio/flac", disposition: :inline
+  end
+
   get '/stream-vorbis/*' do
     @flac = get_flac(params)
 

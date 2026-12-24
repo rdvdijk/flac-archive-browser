@@ -26,6 +26,7 @@
 
       %h4 Listen
       %audio{controls:"controls", autoplay:"autoplay", preload:"none"}
+        %source{src:@flac.stream_flac_path, type:'audio/flac'}
         %source{src:@flac.stream_mp3_path}
         %source{src:@flac.stream_vorbis_path}
 

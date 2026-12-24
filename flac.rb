@@ -34,6 +34,10 @@ class Flac < Handle
     "/listen/#{encoded_path_suffix}"
   end
 
+  def stream_flac_path
+    "/stream-flac/#{encoded_path_suffix}"
+  end
+
   def stream_vorbis_path
     "/stream-vorbis/#{encoded_path_suffix}"
   end

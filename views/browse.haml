@@ -9,26 +9,35 @@
     %script(type="text/javascript" src="/bootstrap/js/bootstrap.min.js")
     %script(type="text/javascript" src="/howler.core.min.js")
     :javascript
+      Howler._canPlayEvent = 'canplay';
+      var currentSound = null;
       function stop() {
-        Howler.stop();
+        if (currentSound) {
+          currentSound.unload();
+          currentSound = null;
+        }
         document.querySelectorAll('.table-success').forEach(function(row) {
           row.classList.remove('table-success');
         });
       }
-      function play(link, oggPath, mp3Path) {
+      function play(link, flacPath, oggPath, mp3Path) {
         stop();
         var row = link.closest('tr');
         row.classList.add('table-success');
         var clearHighlight = function() {
-          row.classList.remove('table-success');
+          if (currentSound === sound) {
+            row.classList.remove('table-success');
+          }
         };
         var sound = new Howl({
-          src: [oggPath, mp3Path],
-          format: ['ogg', 'mp3'],
+          src: [flacPath, oggPath, mp3Path],
+          format: ['flac', 'ogg', 'mp3'],
+          html5: true,
           onend: clearHighlight,
           onloaderror: clearHighlight,
           onplayerror: clearHighlight
         });
+        currentSound = sound;
         sound.play();
       }
 
@@ -79,7 +88,7 @@
                     %td
                       %a{href:flac.flac_path}= flac.name
                     %td
-                      %a{href:'#', onclick:"play(this, '#{flac.stream_vorbis_path}', '#{flac.stream_mp3_path}'); return false;"} &#9654;
+                      %a{href:'#', onclick:"play(this, '#{flac.stream_flac_path}', '#{flac.stream_vorbis_path}', '#{flac.stream_mp3_path}'); return false;"} &#9654;
                       %a{href:flac.listen_path}= flac.title
                     %td
                       = flac.size
