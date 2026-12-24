@@ -3,3 +3,47 @@
   background-color: rgba(0, 0, 0, 0.05);
   white-space: pre-wrap;
 }
+
+.player-cell {
+  min-width: 15em;
+}
+
+@media (min-width: 1200px) {
+  .player-cell {
+    min-width: 18em;
+  }
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  width: 0;
+  min-width: 100%;
+}
+
+.player-button {
+  width: 1.5em;
+  padding: 0;
+  line-height: 1;
+}
+
+.player-progress {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.player-seek {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0.5em 0 0;
+}
+
+.player-time {
+  min-width: 6em;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}

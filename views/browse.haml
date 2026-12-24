@@ -7,39 +7,7 @@
     %link(rel="stylesheet" href="/style.css")
     %script(type="text/javascript" src="http://code.jquery.com/jquery-latest.js")
     %script(type="text/javascript" src="/bootstrap/js/bootstrap.min.js")
-    %script(type="text/javascript" src="/howler.core.min.js")
-    :javascript
-      Howler._canPlayEvent = 'canplay';
-      var currentSound = null;
-      function stop() {
-        if (currentSound) {
-          currentSound.unload();
-          currentSound = null;
-        }
-        document.querySelectorAll('.table-success').forEach(function(row) {
-          row.classList.remove('table-success');
-        });
-      }
-      function play(link, flacPath, oggPath, mp3Path) {
-        stop();
-        var row = link.closest('tr');
-        row.classList.add('table-success');
-        var clearHighlight = function() {
-          if (currentSound === sound) {
-            row.classList.remove('table-success');
-          }
-        };
-        var sound = new Howl({
-          src: [flacPath, oggPath, mp3Path],
-          format: ['flac', 'ogg', 'mp3'],
-          html5: true,
-          onend: clearHighlight,
-          onloaderror: clearHighlight,
-          onplayerror: clearHighlight
-        });
-        currentSound = sound;
-        sound.play();
-      }
+    %script(type="text/javascript" src="/player.js" defer)
 
   %body
 
@@ -75,20 +43,24 @@
                 %tr
                   %th
                     download
-                  %th
-                    listen
-                    %a{href:'#', onclick:"stop(); return false;"} &#9724;
+                  %th.player-cell
+                    .player
+                      listen
+                      %button#player-stop.player-button.btn.btn-link{type:'button', 'aria-label':'Stop', disabled:true} &#9724;
+                      .player-progress
+                        %input#player-seek.player-seek{type:'range', min:0, max:1, step:'any', value:0, disabled:true, 'aria-label':'Seek'}
+                        %span#player-time.player-time 00:00 / --:--
                   %th
                     size
                   %th
                     convert
               %tbody
                 - @folder.flacs.each do |flac|
-                  %tr
+                  %tr{data:{flac:flac.stream_flac_path, vorbis:flac.stream_vorbis_path, mp3:flac.stream_mp3_path}}
                     %td
                       %a{href:flac.flac_path}= flac.name
                     %td
-                      %a{href:'#', onclick:"play(this, '#{flac.stream_flac_path}', '#{flac.stream_vorbis_path}', '#{flac.stream_mp3_path}'); return false;"} &#9654;
+                      %a.play-track{href:flac.listen_path} &#9654;
                       %a{href:flac.listen_path}= flac.title
                     %td
                       = flac.size
