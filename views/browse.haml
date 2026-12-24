@@ -11,12 +11,23 @@
     :javascript
       function stop() {
         Howler.stop();
+        document.querySelectorAll('.table-success').forEach(function(row) {
+          row.classList.remove('table-success');
+        });
       }
-      function play(oggPath, mp3Path) {
+      function play(link, oggPath, mp3Path) {
         stop();
+        var row = link.closest('tr');
+        row.classList.add('table-success');
+        var clearHighlight = function() {
+          row.classList.remove('table-success');
+        };
         var sound = new Howl({
           src: [oggPath, mp3Path],
-          format: ['ogg', 'mp3']
+          format: ['ogg', 'mp3'],
+          onend: clearHighlight,
+          onloaderror: clearHighlight,
+          onplayerror: clearHighlight
         });
         sound.play();
       }
@@ -68,7 +79,7 @@
                     %td
                       %a{href:flac.flac_path}= flac.name
                     %td
-                      %a{href:'#', onclick:"play('#{flac.stream_vorbis_path}', '#{flac.stream_mp3_path}'); return false;"} &#9654;
+                      %a{href:'#', onclick:"play(this, '#{flac.stream_vorbis_path}', '#{flac.stream_mp3_path}'); return false;"} &#9654;
                       %a{href:flac.listen_path}= flac.title
                     %td
                       = flac.size
